@@ -13,6 +13,10 @@ Sign languages are natural languages with their own grammars, lexicons, regional
 
 This repository is intended as a practical starting point for researchers, ML engineers, students, interpreters, accessibility teams, and Deaf-led technology projects.
 
+<p align="center">
+<img src="resources/img/banner.png" atl="banner"/>
+</p>
+
 ---
 
 ## Contents
@@ -303,7 +307,7 @@ If this repository is useful in your research or engineering work, please cite o
 ```bibtex
 @misc{ai_for_sign_language,
   title        = {Sign Language AI: Research and Engineering Map},
-  author       = {YAYAYru},
+  author       = {Alexey Prikhodko},
   year         = {2026},
   howpublished = {\url{https://github.com/yayayru/AI-for-Sign-language}}
 }
