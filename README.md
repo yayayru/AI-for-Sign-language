@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/github/license/yayayru/AI-for-Sign-language)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/yayayru/AI-for-Sign-language)](https://github.com/yayayru/AI-for-Sign-language/commits/master)
 
-> A curated research and engineering map of **AI for sign languages**: papers, datasets, benchmarks, models, open-source tools, annotation workflows, and deployment practices.
+> A curated research and engineering map of **AI for sign languages**: research papers, model architectures, open-source tools, evaluation methods, annotation workflows, and responsible deployment practices.
 
 **Last reviewed:** 1 December 2026 · **Scope:** research and practical development · **Contributions:** welcome
 
@@ -14,7 +14,7 @@ Sign languages are natural languages with their own grammars, lexicons, regional
 This repository is intended as a practical starting point for researchers, ML engineers, students, interpreters, accessibility teams, and Deaf-led technology projects.
 
 <p align="center">
-<img src="resources/img/banner.png" atl="banner"/>
+  <img src="resources/img/banner.png" alt="Sign Language AI research banner" />
 </p>
 
 ---
@@ -39,14 +39,14 @@ This repository is intended as a practical starting point for researchers, ML en
 
 | If you want to… | Start with… |
 |---|---|
-| Understand the field | [2025 deep-learning survey](https://doi.org/10.1016/j.patcog.2025.111475), [2026 machine-learning survey](https://doi.org/10.1016/j.cosrev.2026.100895) |
-| Train an isolated sign recognizer | [MS-ASL](https://www.microsoft.com/en-us/research/project/ms-asl/), [WLASL](https://dxli94.github.io/WLASL/), [AUTSL](https://cvml.ankara.edu.tr/datasets/) |
-| Study continuous recognition or translation | [PHOENIX14T](https://www-i6.informatik.rwth-aachen.de/~koller/RWTH-PHOENIX-2014-T/), [CSL-Daily](https://ustc-slr.github.io/datasets/2021_csl_daily/), [How2Sign](https://how2sign.github.io/), [OpenASL](https://github.com/chevalierNoir/OpenASL) |
-| Explore large-scale, in-the-wild data | [YouTube-ASL](https://github.com/google-research/google-research/tree/master/youtube_asl), [BOBSL](https://www.robots.ox.ac.uk/~vgg/data/bobsl/), [BSL-1K](https://www.robots.ox.ac.uk/~vgg/research/bsl1k/) |
-| Work on multilingual or low-resource sign languages | [SignCLIP](https://aclanthology.org/2024.emnlp-main.518/), [iSign](https://exploration-lab.github.io/iSign/), [LSA-T](https://midusi.github.io/lsa-t/), [MoSL dataset paper](https://doi.org/10.1016/j.dib.2025.112395) |
-| Build sign-to-text models with fewer gloss annotations | [SignLLM](https://openaccess.thecvf.com/content/CVPR2024/html/Gong_LLMs_are_Good_Sign_Language_Translators_CVPR_2024_paper.html), [SAGE](https://openaccess.thecvf.com/content/ICCV2025W/MSLR/html/Low_SAGE_Segment-Aware_Gloss-Free_Encoding_for_Token-Efficient_Sign_Language_Translation_ICCVW_2025_paper.html) |
+| Understand the field | [Deep learning pathways for automatic sign language processing (2025)](https://doi.org/10.1016/j.patcog.2025.111475), [Machine learning in sign language: A comprehensive analysis and trend survey (2026)](https://doi.org/10.1016/j.cosrev.2026.100895) |
+| Find, compare, or cite datasets | [Sign Language Datasets — dedicated catalogue](https://github.com/yayayru/sign-lanuage-datasets): dataset descriptions, languages, tasks, modalities, scale, access, licences, and known limitations |
+| Build an isolated sign recognition system | Start with the task and evaluation guidance in this repository, then select an appropriate word-level resource from the [dataset catalogue](https://github.com/yayayru/sign-lanuage-datasets) |
+| Study continuous recognition or translation | Review [Neural Sign Language Translation](https://www-i6.informatik.rwth-aachen.de/~koller/RWTH-PHOENIX-2014-T/), [SignCLIP](https://aclanthology.org/2024.emnlp-main.518/), and [SignLLM](https://openaccess.thecvf.com/content/CVPR2024/html/Gong_LLMs_are_Good_Sign_Language_Translators_CVPR_2024_paper.html) |
+| Build gloss-free sign-to-text models | [SAGE](https://openaccess.thecvf.com/content/ICCV2025W/MSLR/html/Low_SAGE_Segment-Aware_Gloss-Free_Encoding_for_Token-Efficient_Sign_Language_Translation_ICCVW_2025_paper.html), [SignLLM](https://openaccess.thecvf.com/content/CVPR2024/html/Gong_LLMs_are_Good_Sign_Language_Translators_CVPR_2024_paper.html) |
 | Generate signing or 3D motion | [SignAvatars](https://signavatars.github.io/), [Progressive Transformers](https://github.com/BenSaunders27/ProgressiveTransformersSLP), [SMPL-X](https://github.com/vchoutas/smplx) |
 | Annotate video corpora | [ELAN](https://archive.mpi.nl/tla/elan), [Public DGS Corpus](https://www.sign-lang.uni-hamburg.de/dgs-korpus/public-dgs-corpus.html) |
+| Build pose-based pipelines | [MediaPipe](https://developers.google.com/edge/mediapipe/solutions/guide), [MMPose](https://github.com/open-mmlab/mmpose), [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) |
 
 ## What is Sign Language AI?
 
@@ -65,7 +65,7 @@ A few distinctions matter:
 | Task | Input → output | Typical applications |
 |---|---|---|
 | Isolated Sign Language Recognition (ISLR) | A trimmed sign clip → sign/gloss class | Vocabulary lookup, controlled recognition benchmarks |
-| Continuous Sign Language Recognition (CSLR) | Continuous signing video → gloss sequence or temporally aligned signs | Corpus transcription, sign spotting, assistive interfaces |
+| Continuous Sign Language Recognition (CSLR) | Continuous signing video → gloss sequence or temporally aligned signs | Corpus transcription, sign spotting, annotation assistance |
 | Sign Language Translation (SLT) | Continuous signing video → spoken-language text | Search, captioning, communication support |
 | Sign Language Production / Generation | Spoken-language text, glosses, or notation → signed pose, animation, or video | Avatars, educational content, information access |
 | Fingerspelling Recognition | Hand video sequence → letter sequence or fingerspelled word | Names, places, loan words, lexical gaps |
@@ -153,41 +153,27 @@ The list below prioritises papers that provide methods, benchmarks, datasets, or
 
 ## Datasets and corpora
 
-Dataset choice determines what a model can learn and what claims can be supported. Always record the sign language, domain, signer count, annotation type, capture conditions, split policy, access terms, and known limitations.
+The detailed dataset inventory is maintained in a separate, dataset-only repository:
 
-| Dataset / corpus | Language and task | Scale / useful properties | Access and caveats |
-|---|---|---|---|
-| [PHOENIX14T](https://www-i6.informatik.rwth-aachen.de/~koller/RWTH-PHOENIX-2014-T/) | DGS ↔ German; continuous recognition and translation | 8,257 sentence pairs from broadcast weather forecasts; a widely used baseline | Controlled, narrow domain. A 2026 dataset analysis reports train/test content overlap that can inflate BLEU; do not treat it as proof of generalisation. |
-| [CSL-Daily](https://ustc-slr.github.io/datasets/2021_csl_daily/) | Chinese Sign Language ↔ Mandarin; continuous SLT | About 20.6K daily-life sentences with spoken-language translations and gloss annotations | Research access requires a signed release agreement. |
-| [How2Sign](https://how2sign.github.io/) | ASL ↔ English; continuous SLT and multimodal learning | More than 80 hours; multi-view RGB, depth, 2D/3D pose subset, glosses, and English translations | Published for research use under CC BY-NC 4.0; check the dataset page for current download and modality availability. |
-| [OpenASL](https://github.com/chevalierNoir/OpenASL) | ASL ↔ English; in-the-wild SLT | 288 hours of real-world videos from 200+ signers across news and vlog domains | Video provenance and access conditions matter; follow the repository and source-platform terms. |
-| [YouTube-ASL](https://github.com/google-research/google-research/tree/master/youtube_asl) | ASL ↔ English; open-domain SLT | 11,093 videos, 984 hours, and 610K+ English captions; filtered with Deaf annotators | Dataset release provides video IDs and annotations; videos remain hosted by YouTube and are subject to platform and creator terms. |
-| [MS-ASL](https://www.microsoft.com/en-us/research/project/ms-asl/) | ASL; isolated sign recognition | 25,513 annotated videos, 1,000 classes, 222 signers; signer-independent evaluation | Strong large-vocabulary ISLR benchmark; still isolated-sign recognition, not sentence translation. Review its dataset terms. |
-| [WLASL](https://dxli94.github.io/WLASL/) | ASL; isolated sign recognition | 21,083 videos covering 2,000 word classes and 119 signers | Useful for large-vocabulary recognition; check current download instructions and original video rights. |
-| [AUTSL](https://cvml.ankara.edu.tr/datasets/) | Turkish Sign Language; isolated recognition | 38,336 samples, 226 signs, 43 signers; RGB, depth, and skeleton data | Includes varied backgrounds and recording conditions; use official benchmark splits and access terms. |
-| [BSL-1K](https://www.robots.ox.ac.uk/~vgg/research/bsl1k/) | British Sign Language; continuous sign spotting and recognition | 1,000 hours of broadcast video; weak subtitle alignment and a 1,000-sign vocabulary | Weak alignment is not equivalent to manual sentence-level ground truth. See the expanded [BOBSL](https://www.robots.ox.ac.uk/~vgg/data/bobsl/) resource. |
-| [BOBSL](https://www.robots.ox.ac.uk/~vgg/data/bobsl/) | BSL; ISLR, CSLR, SLT, fingerspelling, and subtitle alignment | 1,400+ hours, 1.2M sentences, 37 signers; 2026 FS23K release lists 133K temporal boundaries and 23K fingerspelled words | Access is restricted and requires a BBC terms-of-use agreement. Some annotations/features have separate access conditions. |
-| [iSign](https://exploration-lab.github.io/iSign/) | Indian Sign Language ↔ English; video/pose/text tasks | More than 118K video-sentence/phrase pairs; includes SignVideo2Text, SignPose2Text, Text2Pose, word prediction, and sign semantics | One of the most useful ISL research entry points; consult the project page for data and model terms. |
-| [INCLUDE](https://github.com/AI4Bharat/INCLUDE) | Indian Sign Language; isolated recognition | 4,287 videos, 263 sign classes, 7 signers | Small signer pool; use as a focused ISLR benchmark, not as evidence of broad ISL coverage. |
-| [LSA-T](https://midusi.github.io/lsa-t/) | Argentinian Sign Language ↔ Spanish; continuous SLT | About 22 hours; current release lists 8,459 clips, subtitles, and signer keypoints. The paper version describes 14,880 clips and 103 signers. | The project page distinguishes the paper corpus from the current release; cite the exact version used. |
-| [LSA64](https://midusi.github.io/resources/) | Argentinian Sign Language; isolated recognition | 3,200 videos of 64 signs performed by 10 signers | Useful small-scale baseline; limited vocabulary and signer diversity. |
-| [Public DGS Corpus](https://www.sign-lang.uni-hamburg.de/dgs-korpus/public-dgs-corpus.html) | German Sign Language; corpus linguistics and continuous signing | Public portals expose 50+ hours selected from a corpus of roughly 560 hours | Valuable for linguistic and community-facing work; access and annotation conditions differ by portal. |
-| [SignAvatars](https://signavatars.github.io/) | Multi-source sign motion; 3D recognition and production | 70K motion sequences, 153 signers, and 8.34M 3D holistic annotations; includes body, hands, face, and multiple prompt types | A motion/mesh resource and benchmark; verify source subsets and dataset terms before reuse. |
-| [SpreadTheSign](https://www.spreadthesign.com/) | Multilingual sign dictionary resource | SignCLIP reports pre-training on roughly 500K clips across up to 44 sign languages | Dictionary clips are useful for retrieval and representation learning, but are not a sentence-aligned translation corpus. Check terms before downloading or training. |
-| [Moroccan Sign Language dataset](https://doi.org/10.1016/j.dib.2025.112395) | Moroccan Sign Language; isolated recognition | 2,199 word-level videos from 9 signers | A useful low-resource addition; see the linked paper and Mendeley Data record for access and licensing. |
-| [CASL-W60](https://doi.org/10.1016/j.dib.2025.111790) | Central African Sign Language; isolated recognition | 60 word classes recorded from 19 volunteers | Small word-level dataset; useful for exploring underrepresented language resources, not full continuous translation. |
+**[Sign Language Datasets — complete catalogue](https://github.com/yayayru/sign-lanuage-datasets)**
 
-### Dataset selection checklist
+That repository is the canonical place for dataset-level information, including:
 
-Before training, ask:
+- signed language and regional variety;
+- task type: isolated recognition, continuous recognition, translation, fingerspelling, lexical resources, 3D/pose, and more;
+- dataset size, signer counts, modalities, and annotation types;
+- official download pages, access procedures, and licences;
+- release/version notes, known limitations, and original dataset papers;
+- historical resources and newly released datasets.
 
-1. Is the target a specific signed language and regional variety, rather than a generic “sign” category?
-2. Does the corpus contain isolated signs, continuous signing, sentence translations, glosses, pose, or non-manual annotations?
-3. Are train, validation, and test splits signer-independent? Are videos from the same source or broadcast repeated across splits?
-4. How many signers, recording environments, camera views, and demographic groups are represented?
-5. Are facial expression, mouthings, gaze, body posture, and both hands captured at sufficient resolution?
-6. Are the videos, annotations, and derived pose data legally usable for the intended research or product?
-7. Can results be compared fairly with published baselines using the same data version and evaluation script?
+To avoid maintaining conflicting or duplicated statistics, this research map does **not** reproduce the dataset catalogue or per-dataset metadata. Use the dedicated catalogue for dataset discovery, then cite the original dataset paper and maintainers in research publications.
+
+Two complementary external references are also useful:
+
+- [The Sign Language Dataset Compendium](https://www.sign-lang.uni-hamburg.de/lr/compendium/) — an established index of signed-language corpora and lexical resources.
+- [Sign-Language Datasets at Scale (ACL 2026)](https://aclanthology.org/2026.acl-long.1928/) — a survey of 120 resources across 35 signed languages and a proposed 24-field Sign-Language Datasheet.
+
+When selecting data, verify signer-independent splits, source-video overlap, annotation quality, consent, and the separate licences for video, annotations, pose data, and derived resources.
 
 ## Open-source tools and engineering resources
 
@@ -237,7 +223,7 @@ A reproducible, responsible sign-language AI project can follow this sequence:
 
 1. **Define the user and task.** Specify the signed language, regional variety, domain, direction of translation, latency target, and whether the system is for research, education, or a real service.
 2. **Co-design with the community.** Involve Deaf signers, language experts, and intended users before choosing labels, interfaces, or success criteria.
-3. **Audit the data.** Document consent, provenance, licences, signer diversity, recording conditions, annotation coverage, and restrictions on redistribution.
+3. **Audit the data.** Document consent, provenance, licences, signer diversity, recording conditions, annotation coverage, and restrictions on redistribution. Use the [dedicated dataset catalogue](https://github.com/yayayru/sign-lanuage-datasets) to discover candidate resources.
 4. **Create leakage-resistant splits.** Separate signers and, where possible, source videos, sessions, and repeated phrases across train/validation/test.
 5. **Build a transparent baseline.** Compare RGB-only, pose-only, and multimodal approaches. Keep a simple baseline before adding a large model or an LLM.
 6. **Preserve linguistic information.** Model both hands, face, body, non-manual signals, timing, and context as required by the task. Do not treat glosses as a complete representation.
@@ -271,38 +257,40 @@ A reproducible, responsible sign-language AI project can follow this sequence:
 
 ## How to contribute
 
-Contributions are welcome: new papers, datasets, benchmarks, code, annotation tools, tutorials, replications, and carefully documented deployment reports.
+Contributions are welcome: new papers, methods, model implementations, benchmarks, code, annotation tools, tutorials, replications, and carefully documented deployment reports.
 
 ### Contribution criteria
 
-Please add resources that are directly relevant to sign-language research or engineering. Prefer primary sources (conference/journal papers, official dataset pages, and original code repositories). Avoid duplicate links, unverified performance claims, abandoned tutorials without context, and generic gesture-recognition projects that do not address signed-language structure.
+Please add resources that are directly relevant to sign-language research or engineering. Prefer primary sources (conference/journal papers, official project pages, and original code repositories). Avoid duplicate links, unverified performance claims, abandoned tutorials without context, and generic gesture-recognition projects that do not address signed-language structure.
 
-For every dataset or tool, include as many of these fields as are available:
+For every paper, tool, or method, include as many of these fields as are available:
 
 - Name and year
-- Signed language(s) and spoken-language pair, if applicable
-- Task(s): ISLR, CSLR, SLT, generation, retrieval, segmentation, etc.
-- Scale: hours, clips, signers, classes, or annotations
-- Modalities and annotation types
-- Access and licence restrictions
-- Original paper and official project/code link
+- Signed language(s) and task(s)
+- Short description of the research contribution
+- Model architecture or technical approach
+- Evaluation datasets and metrics (link to the [dataset catalogue](https://github.com/yayayru/sign-lanuage-datasets) for dataset details)
+- Paper, official project, and code links
+- Licence and access restrictions
 - Known limitations or important evaluation notes
 
 ### Suggested entry format
 
 ```markdown
-- **Resource name** (Year) — Language(s); task; one-sentence description.
+- **Project or paper name** (Year) — Language(s); task; one-sentence summary.
   - Paper: [link]
-  - Code / data: [link]
-  - Access / licence: [terms or request process]
-  - Notes: [scope, limitations, or benchmark details]
+  - Project / code: [link]
+  - Method: [architecture or technical contribution]
+  - Evaluation: [dataset catalogue entry, split, and metrics]
+  - Licence: [terms]
+  - Notes: [limitations or reproducibility details]
 ```
 
-Please keep sections alphabetised where practical, place new work in the correct year, and update the “Last reviewed” date when the list is meaningfully checked.
+Please keep sections organised by topic or year, avoid duplicating dataset descriptions, and update the “Last reviewed” date when the list is meaningfully checked.
 
 ## Citation and license
 
-If this repository is useful in your research or engineering work, please cite or link to the repository and cite the original papers and datasets that you use.
+If this repository is useful in your research or engineering work, please cite or link to the repository and cite the original papers, tools, and datasets that you use.
 
 ```bibtex
 @misc{ai_for_sign_language,
